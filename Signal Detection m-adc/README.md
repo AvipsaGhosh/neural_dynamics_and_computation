@@ -1,6 +1,6 @@
-# Multialternative Signal Detection Theory: 2-ADC Formulation & Theoretical Extensions
+# Multialternative Detection Theory: 2-ADC Formulation & Theoretical Extensions
 
-An empirical replication and theoretical extension of the multialternative detection choice ($m$-ADC) framework developed by **Sridharan et al. (Psychological Review, 2014)**. 
+An empirical replication and theoretical extension of the multialternative detection choice ($m$-ADC) framework developed by **Sridharan et al. (2014)**. 
 
 This repository provides:
 1. A vectorized, high-performance Python implementation of the 2-ADC likelihood engine.
@@ -54,7 +54,7 @@ The baseline model assumes independent sensory noise ($\mathbf{\Sigma} = \mathbf
 * **Finding:** When channels share positive noise correlations ($\rho_{12} > 0$), baseline fluctuations cancel out along the decision axis ($\Psi_1 - \Psi_2$). Standard orthogonal estimators misattribute this differential noise suppression to heightened perceptual sensitivity, inflating estimated $d$ by $>30\%$.
 
 ### Extension 3: Asymmetric Decision Boundaries under Attention ($d_1 \neq d_2$)
-When spatial attention or unequal contrast induces asymmetric sensitivities ($d_1 \neq d_2$), the Bayes-optimal boundary curves into a hyperbolic manifold:
+When spatial attention or unequal contrast induces asymmetric sensitivities ($d_1 \neq d_2$), the Bayes-optimal boundary curves tilts into an asymmetric hyperplane with unequal weights:
 
 $$d_1 \Psi_1 - d_2 \Psi_2 - \frac{d_1^2 - d_2^2}{2} = \ln \left(\frac{\pi_2}{\pi_1}\right)$$
 
@@ -65,14 +65,13 @@ $$d_1 \Psi_1 - d_2 \Psi_2 - \frac{d_1^2 - d_2^2}{2} = \ln \left(\frac{\pi_2}{\pi
 ## 4. Repository Structure
 
 ```text
-├── data/
-│   └── garcia_perez_2010_table1.json   # 18-observer contingency tables
-├── notebooks/
-│   └── 2ADC_replication_extensions.ipynb # Complete interactive notebook
-├── src/
-│   ├── engine.py                       # Vectorized grid integration engine
-│   ├── fitting.py                      # Likelihood functions & L-BFGS-B wrappers
-│   └── simulations.py                  # Drift, correlation, and boundary models
-├── figures/                            # Exported benchmark figures
-├── requirements.txt                    # Minimal environment dependencies
+├── 1. Setup.py
+├── 2. Simulation and model fitting.py
+├── 3. Ground Truth and Bias.py
+├── 4. Loading trial dataset.py
+├── 5. Fitting Observers.py
+├── 6. Response Probability Function.py
+├── 7. Criterion Drift Simulation.py
+├── 8. Decision Boundaries in Asymmetric Evidence Space.py
+├── sdt_m_adc_framework.ipynb
 └── README.md
