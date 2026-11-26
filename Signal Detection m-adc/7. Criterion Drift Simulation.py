@@ -57,12 +57,12 @@ def simulate_drift_experiment(d_true=2.0, c1_mean=0.8, c2_mean=1.2,
         psi1 = d_true * x1 + np.random.normal(0, 1)
         psi2 = d_true * x2 + np.random.normal(0, 1)
         
-        if psi1 > c1_t and psi1 > psi2:
-            resp = 1
-        elif psi2 > c2_t and psi2 > psi1:
-            resp = 2
+        if psi1 > c1_t and (psi1 - c1_t) > (psi2 - c2_t):
+         resp = 1
+        elif psi2 > c2_t and (psi2 - c2_t) > (psi1 - c1_t):
+         resp = 2
         else:
-            resp = 0
+         resp = 0
             
         counts[stim, resp] += 1
         
