@@ -35,8 +35,6 @@ Using empirical $3 \times 3$ contingency matrices from 18 human observers perfor
 - **Systematic Choice Bias:** All 18 observers demonstrated an intrinsic negative interval bias ($c_1 - c_2 < 0$, mean bias $\approx -0.22$), reflecting a more liberal decision criterion for the initial temporal interval.
 - **Model Selection (BIC):** Despite penalizing the 2-ADC model for its extra free parameter ($k=3$ vs. $k=2$), the Bayesian Information Criterion decisively favors the 2-ADC model over the unbiased formulation for observers exhibiting strong interval asymmetries.
 
-*(Include your Figure 6 replication plot here: `docs/assets/fig6_replication.png`)*
-
 ---
 
 ## 3. Theoretical Extensions
