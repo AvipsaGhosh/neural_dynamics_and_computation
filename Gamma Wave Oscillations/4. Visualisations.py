@@ -1,0 +1,40 @@
+# 4. FIGURE FOR RESULTS
+
+fig, axes = plt.subplots(1, 3, figsize=(15, 4.2), dpi=150)
+
+# Panel A: V1 Arch-Shaped Waveform & Components (Replicating Fig 7G)
+zoom = (t_win >= 1.1) & (t_win <= 1.25)
+axes[0].plot(t_win[zoom], res_v1[4][zoom] / np.max(np.abs(res_v1[4][zoom])), 'b-', lw=1.5, label='Fundamental ($f$)')
+axes[0].plot(t_win[zoom], res_v1[5][zoom] / np.max(np.abs(res_v1[4][zoom])), 'r-', lw=1.5, label='1st Harmonic ($2f$)')
+axes[0].plot(t_win[zoom], lfp_v1[zoom] / np.max(np.abs(lfp_v1[zoom])), 'k-', lw=2, alpha=0.85, label='Summed LFP Proxy')
+axes[0].axhline(0, color='gray', linestyle=':', lw=1)
+axes[0].set_title(f"A. V1 Arch Waveform ($\Delta\\phi = {res_v1[6]:.0f}^\\circ$)")
+axes[0].set_xlabel("Time (s)")
+axes[0].set_ylabel("Normalized Amplitude")
+axes[0].legend(loc='upper right', fontsize=8)
+
+# Panel B: Power Spectral Density (V1 vs Downstream V2)
+axes[1].semilogy(res_v1[0], res_v1[1] / np.max(res_v1[1]), 'k-', lw=2, label='V1 Source')
+axes[1].semilogy(res_v2_fast[0], res_v2_fast[1] / np.max(res_v2_fast[1]), 'teal', lw=1.8, label='V2 ($\\tau_{syn}=2$ ms)')
+axes[1].semilogy(res_v2_slow[0], res_v2_slow[1] / np.max(res_v2_slow[1]), 'coral', lw=1.8, label='V2 ($\\tau_{syn}=12$ ms)')
+axes[1].set_xlim(0, 150)
+axes[1].set_ylim(1e-6, 2)
+axes[1].set_title("B. Harmonic Attenuation Across Synapse")
+axes[1].set_xlabel("Frequency (Hz)")
+axes[1].set_ylabel("Normalized PSD")
+axes[1].legend(loc='upper right', fontsize=8)
+
+# Panel C: Normalized Waveform Comparison (Trough Sharpening vs Smoothing)
+axes[2].plot(t_win[zoom], lfp_v1[zoom] / np.max(np.abs(lfp_v1[zoom])), 'k-', lw=2, label='V1 (Sharp Trough)')
+axes[2].plot(t_win[zoom], lfp_v2_slow[zoom] / np.max(np.abs(lfp_v2_slow[zoom])), 'coral', lw=2, linestyle='--', label='V2 Filtered (Smoothed)')
+axes[2].axhline(0, color='gray', linestyle=':', lw=1)
+axes[2].set_title("C. Downstream Waveform Smoothing")
+axes[2].set_xlabel("Time (s)")
+axes[2].set_ylabel("Normalized LFP Proxy")
+axes[2].legend(loc='upper right', fontsize=8)
+
+axes[2].legend(loc='upper right', fontsize=8)
+
+plt.tight_layout()
+fig.savefig("v1_v2_gamma_waveform.png", dpi=300, bbox_inches="tight")
+plt.show()
